@@ -125,7 +125,7 @@ const $ = (id) => document.getElementById(id),
       (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
     );
 const fm = (n) =>
-  n === "" || n == null ? "—" : "$" + Number(n).toLocaleString();
+  n === "" || n == null ? "–" : "$" + Number(n).toLocaleString();
 $("fs").innerHTML =
   '<option value="">All statuses</option>' +
   STAT.map((s) => `<option>${s}</option>`).join("");
@@ -707,9 +707,9 @@ function draw() {
     .sort((a, b) => (dd(a) < dd(b) ? -1 : 1))
     .slice(0, 4);
   $("dl").innerHTML = up.length
-    ? `<div class="dl"><b>⏰ Upcoming deadlines</b><br>` +
+    ? `<div class="dl"><b>Upcoming deadlines</b><br>` +
       up
-        .map((c) => `${esc(c.name)} — ${dd(c)} (${dleft(dd(c))} days)`)
+        .map((c) => `${esc(c.name)} · ${dd(c)} (${dleft(dd(c))} days)`)
         .join("<br>") +
       `</div>`
     : "";
@@ -736,9 +736,9 @@ function draw() {
           t = tier(c);
         return `<div class="c" onclick="openM(${c.id},'Overview')"><div class="row"><h2>${esc(c.name)}</h2>${t ? `<span class="pill ${t}">${t}</span>` : ""}</div>
 <div class="m">${esc(d.loc || "")} ${d.type ? "· " + esc(d.type) : ""} ${d.setting ? "· " + esc(d.setting) : ""}</div>
-<div style="margin:8px 0"><span class="pill s-${c.status.trim().toLowerCase().replace(/\s+/g, '-')}">${c.status}</span>${d.plan ? `<span class="pill">${esc(d.plan)}</span>` : ""}</div>
-<div class="kv"><span>${d.cohortAdmit ? "Admit rate \u00b7 your school" : "Admit rate"}</span><b>${d.cohortAdmit || d.admit ? (d.cohortAdmit || d.admit) + "%" : "—"}</b><span>SAT mid-50%${d.cohortSat25 ? " · your school" : ""}</span><b>${d.cohortSat25 ? d.cohortSat25 + "–" + d.cohortSat75 : d.sat25 ? d.sat25 + "–" + d.sat75 : "—"}</b><span>GPA mid-50%${d.cohortGpa25 ? " · your school" : ""}</span><b>${d.cohortGpa25 ? d.cohortGpa25 + "–" + d.cohortGpa75 : d.gpa25 ? d.gpa25 + "–" + d.gpa75 : d.gpa || "—"}</b><span>${d.net ? "Avg net price" : "Cost of attendance"}</span><b>${d.net ? fm(d.net) : fm(d.coa)}</b><span>Next deadline</span><b>${dd(c) || "—"}</b></div>
-<div class="prog"><i style="width:${prog(c)}%"></i></div><div class="m">${prog(c)}% of checklist done</div></div>`;
+<div style="margin:14px 0 0"><span class="pill s-${c.status.trim().toLowerCase().replace(/\s+/g, '-')}">${c.status}</span>${d.plan ? `<span class="pill">${esc(d.plan)}</span>` : ""}</div>
+<div class="kv"><span>${d.cohortAdmit ? "Admit rate \u00b7 your school" : "Admit rate"}</span><b>${d.cohortAdmit || d.admit ? (d.cohortAdmit || d.admit) + "%" : "–"}</b><span>SAT mid-50%${d.cohortSat25 ? " · your school" : ""}</span><b>${d.cohortSat25 ? d.cohortSat25 + "–" + d.cohortSat75 : d.sat25 ? d.sat25 + "–" + d.sat75 : "–"}</b><span>GPA mid-50%${d.cohortGpa25 ? " · your school" : ""}</span><b>${d.cohortGpa25 ? d.cohortGpa25 + "–" + d.cohortGpa75 : d.gpa25 ? d.gpa25 + "–" + d.gpa75 : d.gpa || "–"}</b><span>${d.net ? "Avg net price" : "Cost of attendance"}</span><b>${d.net ? fm(d.net) : fm(d.coa)}</b><span>Next deadline</span><b>${dd(c) || "–"}</b></div>
+<div class="prog"><i style="width:${prog(c)}%"></i></div><div class="m" style="margin-top:8px">${prog(c)}% of checklist done</div></div>`;
       })
       .join("") || '<p class="m">No colleges yet. Add one above!</p>';
 }
@@ -775,7 +775,7 @@ function mod() {
           return (
             `<details class="grp"${g === "Your school cohort (Overgrad)" ? " open" : ""}><summary><span>${g}</span><span class="m">${rows.length}/${G[g].length}</span></summary><div class="kv">` +
             rows
-              .map((f) => `<span>${f[1]}</span><b>${esc(d[f[0]]) || "—"}</b>`)
+              .map((f) => `<span>${f[1]}</span><b>${esc(d[f[0]]) || "–"}</b>`)
               .join("") +
             `</div></details>`
           );
@@ -822,7 +822,7 @@ function mod() {
             return `<div class="es"><input class="t" placeholder="Essay title (e.g. Why Us, Common App)" value="${esc(e.t)}" onchange="cur.essays[${i}].t=this.value;save()">
 <textarea style="min-height:70px" placeholder="Paste the prompt" onchange="cur.essays[${i}].p=this.value;save()">${esc(e.p)}</textarea>
 <textarea placeholder="Write or paste your response (or upload a .txt/.md file below)" oninput="cur.essays[${i}].r=this.value;save();wcu(${i})">${esc(e.r)}</textarea>
-<div class="row"><span class="m" id="wc${i}" ${e.w && wc > e.w ? 'style="color:#b3261e"' : ""}>${wc} / <input type="number" style="width:70px" value="${e.w}" onchange="cur.essays[${i}].w=+this.value;save();wcu(${i})"> words</span>
+<div class="row"><span class="m" id="wc${i}" ${e.w && wc > e.w ? 'style="color:var(--on-primary);text-decoration:underline"' : ""}>${wc} / <input type="number" style="width:70px" value="${e.w}" onchange="cur.essays[${i}].w=+this.value;save();wcu(${i})"> words</span>
 <span><input type="file" accept=".txt,.md" onchange="upl(${i},this)" style="max-width:190px"><button class="g" onclick="cur.essays.splice(${i},1);save();mod()">Delete</button></span></div></div>`;
           })
           .join("") || '<p class="m">No essays yet.</p>';
@@ -836,7 +836,8 @@ function wcu(i) {
     w = e.r.trim() ? e.r.trim().split(/\s+/).length : 0,
     s = $("wc" + i);
   s.firstChild.textContent = w + " / ";
-  s.style.color = e.w && w > e.w ? "#b3261e" : "";
+  s.style.color = e.w && w > e.w ? "var(--on-primary)" : "";
+  s.style.textDecoration = e.w && w > e.w ? "underline" : "";
 }
 function upl(i, el) {
   const f = el.files[0];
@@ -855,9 +856,9 @@ function openHtmlHelp() {
     `<div class="row"><h2 style="margin:0">How to upload college pages</h2><button onclick="closeM()">Close</button></div>
 <ol class="m" style="line-height:1.9;padding-left:20px">
 <li><b>Install Tampermonkey.</b> Get the free extension at <a href="https://www.tampermonkey.net" target="_blank" rel="noopener">tampermonkey.net</a> for Chrome, Edge, Firefox, or Safari, and enable it.</li>
-<li><b>Install the download script.</b> <a href="/script.user.js" target="_blank" rel="noopener"><b>Open /script.user.js</b></a> in a new tab &mdash; Tampermonkey shows its install screen; click <b>Install</b>.</li>
+<li><b>Install the download script.</b> <a href="/script.user.js" target="_blank" rel="noopener"><b>Open /script.user.js</b></a> in a new tab; Tampermonkey shows its install screen; click <b>Install</b>.</li>
 <li><b>Visit a college page.</b> Open any Overgrad college page, e.g. <a href="https://app.overgrad.com/universities" target="_blank" rel="noopener">app.overgrad.com/universities</a>. A dark "Download HTML" button appears in the top-right corner.</li>
-<li><b>Download.</b> Click that button &mdash; the page saves as <b>Page Title.html</b>. Repeat for each college.</li>
+<li><b>Download.</b> Click that button; the page saves as <b>Page Title.html</b>. Repeat for each college.</li>
 <li><b>Upload here.</b> In this tracker, click <b>Upload HTML pages</b> and select the downloaded file(s). Colleges must be in your list first (add them by name, then upload).</li>
 </ol>`;
   $("ov").classList.add("on");
@@ -944,7 +945,7 @@ async function share() {
       "Short link copied! Anyone who opens it gets this exact data.",
     );
   } catch (e) {
-    copy(long, "Shortener unavailable — full link: " + long);
+    copy(long, "Shortener unavailable, full link: " + long);
   }
 }
 function exp() {
@@ -968,36 +969,27 @@ $("imp").onchange = (e) => {
   };
   r.readAsText(e.target.files[0]);
 };
-(function () {
-  let t = "";
-  try {
-    t = localStorage.getItem("ct-theme") || "";
-  } catch (e) {}
-  if (t) document.documentElement.dataset.theme = t;
-})();
-function updateThemeBtn() {
-  const b = $("th");
-  if (b)
-    b.textContent =
-      document.documentElement.dataset.theme === "dark"
-        ? "☀️ Light mode"
-        : "🌙 Dark mode";
-}
-function toggleTheme() {
-  const cur =
-    document.documentElement.dataset.theme === "dark"
-      ? "dark"
-      : document.documentElement.dataset.theme === "light"
-        ? "light"
-        : matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
-  const nx = cur === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = nx;
-  try {
-    localStorage.setItem("ct-theme", nx);
-  } catch (e) {}
-  updateThemeBtn();
-}
-updateThemeBtn();
 draw();
+
+// fixed nav: darken once scrolled past the hero
+(function () {
+  const nav = document.getElementById("nav");
+  if (!nav) return;
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 24);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+
+// theme toggle (persisted in localStorage as ct-theme)
+(function () {
+  const btn = document.getElementById("th");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const next =
+      document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("ct-theme", next);
+    } catch (e) {}
+  });
+})();
