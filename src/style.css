@@ -913,42 +913,99 @@ details.grp .kv {
 }
 
 /* --- footer --- */
-.footer {
+.site-footer {
+  margin: 0;
   background: var(--canvas-night);
   border-top: 1px solid var(--hairline-on-dark);
-  padding: 20px 0 24px;
 }
-.footer .w {
+.footer-inner {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 48px 32px 26px;
+}
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px 48px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--hairline-on-dark);
+}
+.footer-brand {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  font-family: var(--font-body);
-  font-size: 12px;
-  color: var(--on-primary);
-  opacity: 0.72;
+  max-width: 400px;
 }
-.footer-row {
+.footer-brand-link {
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--on-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+.footer-brand-link:hover {
+  opacity: 0.56;
+}
+.footer-tagline {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  letter-spacing: 0.32px;
+  color: var(--on-primary);
+  opacity: 0.6;
+}
+.footer-links {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 20px 28px;
 }
-.footer nav {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.footer a {
+.footer-links a {
+  font-family: var(--font-body);
   font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
   letter-spacing: 0.96px;
   text-transform: uppercase;
+  color: var(--on-primary);
   text-decoration: none;
-  opacity: 0.85;
+  opacity: 0.88;
+  transition: opacity 0.2s ease;
 }
-.footer a:hover {
+.footer-links a:hover {
   opacity: 1;
   text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.footer-note {
+  margin: 22px 0 0;
+  max-width: 88ch;
+  font-size: 12px;
+  line-height: 1.65;
+  letter-spacing: 0.32px;
+  color: var(--on-primary);
+  opacity: 0.48;
+}
+.footer-legal {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.4px;
+  color: var(--on-primary);
+  opacity: 0.48;
 }
 
 /* --- responsive --- */
@@ -971,6 +1028,16 @@ details.grp .kv {
   }
   .w {
     padding: 0 20px;
+  }
+  .footer-inner {
+    padding: 38px 20px 24px;
+  }
+  .footer-top {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .footer-links {
+    gap: 14px 20px;
   }
   .band {
     padding: 48px 0;
